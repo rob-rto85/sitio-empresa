@@ -70,7 +70,7 @@ def procesar_cotizacion():
 
     # Preparamos de una vez el link de WhatsApp, porque lo necesitamos tanto en el
     # flujo normal como en el flujo de "pedido duplicado" (doble clic del cliente)
-    telefono_asesor = "593989125300"  # <--- Formato internacional de Ecuador sin el "+"
+    telefono_asesor = "593939050078"  # <--- Formato internacional de Ecuador sin el "+"
     mensaje_wasap = (
         f"Hola Imprenta SIVA, mi nombre es *{nombre}*. Acabo de ingresar una cotizacion web "
         f"para el servicio de *{servicio}*.\n\n*Detalles del pedido:* {mensaje}\n\n"

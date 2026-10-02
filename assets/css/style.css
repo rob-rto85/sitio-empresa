@@ -530,29 +530,36 @@ a {
    8. DISEÑO ADAPTABLE (Media Queries Obligatorias)
    ========================================================================== */
 @media (max-width: 768px) {
+    /* 1. Cambiamos de columna a FILA horizontal centrada */
     .header-container {
-        flex-direction: column;
-        gap: 8px; 
-        padding: 10px 0;
+        flex-direction: row;         /* ¡Fusiona logo y letras en el mismo renglón! */
+        flex-wrap: wrap;             /* Permite que el menú de botones baje de forma fluida */
+        justify-content: center;     /* Centra toda la fila horizontalmente */
+        align-items: center;         /* Alinea verticalmente el logo con el texto */
+        gap: 12px;                   /* Separación sutil entre el logo y "IMPRENTA SIVA" */
+        padding: 8px 0;              /* Compactamos la altura para ganar espacio en pantalla */
     }
     
     .logo img {
         height: 45px;
         width: auto;
-        margin: 0 auto;
+        margin: 0;                   /* Removemos el auto-margen para que no empuje el texto */
     }
 
     .brand-title h1 {
         font-size: 1.4rem; 
-        text-align: center;
+        text-align: left;            /* Fluye de forma natural al lado derecho del logo */
     }
     
+    /* 2. Mantenemos tus configuraciones del menú de botones centrados abajo */
     .main-nav ul {
         flex-direction: row; 
         flex-wrap: wrap; 
         justify-content: center;
         gap: 6px;
         padding: 0;
+        width: 100%;                 /* Ocupa todo el ancho móvil para forzar al menú a situarse abajo */
+        margin-top: 5px;
     }
 
     .main-nav a {
@@ -573,7 +580,7 @@ a {
         padding: 20px 0;
     }
 
-    /* --- AJUSTES DE ADAPTABILIDAD PARA NOSOTROS --- */
+    /* --- AJUSTES DE ADAPTABILIDAD PARA NOSOTROS (Tus reglas intactas) --- */
     .local-banner-text {
         width: 95%;
     }
