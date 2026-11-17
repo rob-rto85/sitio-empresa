@@ -2,15 +2,18 @@ import os
 import time
 from datetime import datetime, timedelta
 from urllib.parse import quote
-from flask import Flask, request, redirect
+from flask import Flask, request, redirect, send_from_directory, abort
 from flask_sqlalchemy import SQLAlchemy
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 from reportlab.pdfgen import canvas
 
 #-------------------------------------------------------------------------------------------
-# Inicializamos Flask indicándole que la carpeta raíz contiene los archivos HTML estáticos
-app = Flask(__name__, static_folder='.', static_url_path='')
+# Inicializamos Flask SIN carpeta estática automática (static_folder=None).
+# Antes se usaba static_folder='.', lo que publicaba TODA la carpeta del proyecto:
+# cualquiera podía descargar app.py o la base de datos con los datos de los clientes.
+# Ahora solo se sirve lo que está en las listas blancas de abajo (ver rutas en la sección 3).
+app = Flask(__name__, static_folder=None)
 #-------------------------------------------------------------------------------------------
 
 #******************************************************************************************************
@@ -44,11 +47,30 @@ with app.app_context():
 VENTANA_DUPLICADOS_SEGUNDOS = 15
 
 #*********************************************************
-# 3. Ruta principal para servir tus páginas HTML estáticas
+# 3. Rutas para servir las páginas y recursos PÚBLICOS (lista blanca)
 #*********************************************************
+# Solo estas páginas y estas subcarpetas de assets/ son públicas. Cualquier otro
+# archivo (app.py, la base de datos, assets/comprobantes con los PDF, etc.) da 404.
+# Si agregas una página nueva, añádela a PAGINAS_PUBLICAS.
+PAGINAS_PUBLICAS = {'index.html', 'nosotros.html', 'productos.html', 'contacto.html', '404.html'}
+CARPETAS_ASSETS_PUBLICAS = {'css', 'img'}
+
 @app.route('/')
 def index():
-    return app.send_static_file('index.html')
+    return send_from_directory(BASE_DIR, 'index.html')
+
+@app.route('/<pagina>')
+def pagina_publica(pagina):
+    if pagina not in PAGINAS_PUBLICAS:
+        abort(404)
+    return send_from_directory(BASE_DIR, pagina)
+
+@app.route('/assets/<carpeta>/<path:archivo>')
+def recurso_publico(carpeta, archivo):
+    if carpeta not in CARPETAS_ASSETS_PUBLICAS:
+        abort(404)
+    # send_from_directory bloquea rutas con "../" para no salir de la carpeta
+    return send_from_directory(os.path.join(BASE_DIR, 'assets', carpeta), archivo)
 
 #****************************************************************************
 # 4. RUTA BACKEND: El motor que procesa el formulario, genera el PDF y redirige a WhatsApp
