@@ -116,7 +116,7 @@ a {
 /* Banner Principal (Hero Section) */
 .hero-banner {
     background: linear-gradient(rgba(11, 27, 61, 0.85), rgba(86, 11, 173, 0.75)), 
-                url('../img/img7_impresión-Offset.jpg') no-repeat center center/cover;
+                url('../img/img7_impresion-offset.jpg') no-repeat center center/cover;
     height: 70vh;
     display: flex;
     align-items: center;
