@@ -16,7 +16,16 @@
     
     /* Tipografía y transiciones */
     --fuente-principal: 'Roboto', sans-serif;
-    --transicion: all 0.3s ease;
+    /* Curva "ease-out" fuerte: arranca rápido y frena suave, así la interfaz responde
+       al instante (criterio de diseño de Emil Kowalski, ver .claude/skills/emil-design-eng) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    /* Antes: "all 0.3s ease". Ahora solo se animan las propiedades que de verdad cambian,
+       en menos tiempo: el movimiento con ease-out y los colores con ease. */
+    --transicion: transform 200ms var(--ease-out),
+                  box-shadow 200ms ease,
+                  background-color 200ms ease,
+                  color 200ms ease,
+                  border-color 200ms ease;
     --sombra-tarjeta: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
@@ -108,6 +117,7 @@ a {
     font-size: 1rem;
     padding: 8px 16px;
     border-radius: 4px;
+    display: inline-block;  /* necesario para que el efecto al presionar (scale) funcione */
     transition: var(--transicion);
 }
 
@@ -186,8 +196,8 @@ a {
 
 .btn-primary:hover {
     background-color: var(--rosado-oscuro);
-    transform: translateY(-3px);
 }
+/* (El pequeño ascenso al pasar el ratón está en la sección 7B, solo para dispositivos con ratón) */
 
 .btn-secondary {
     background-color: transparent;
@@ -241,11 +251,7 @@ a {
     flex-direction: column;
 }
 
-.service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 20px rgba(86, 11, 173, 0.2);
-    border-top-color: var(--rosado-oscuro);
-}
+/* Efecto al pasar el ratón: ver sección 7B (solo dispositivos con ratón) */
 
 .service-card h3 {
     padding: 20px;
@@ -287,9 +293,7 @@ a {
     flex-direction: column;
 }
 
-.product-card:hover {
-    transform: scale(1.02);
-}
+/* Efecto al pasar el ratón y aparición en cascada: ver sección 7B */
 
 .product-card img {
     width: 100%;
@@ -481,11 +485,7 @@ a {
     transition: var(--transicion);
 }
 
-.filosofia-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(86, 11, 173, 0.1);
-    border-bottom-color: var(--rosado-oscuro);
-}
+/* Efecto al pasar el ratón: ver sección 7B */
 
 .card-full-width {
     grid-column: 1 / -1;
@@ -545,9 +545,99 @@ a {
     transition: var(--transicion);
 }
 
-.css-logos-nosotros:hover {
-    transform: scale(1.08);
-    border-color: var(--rosado-oscuro);
+/* Efecto al pasar el ratón: ver sección 7B */
+
+/* ==========================================================================
+   7B. MICROINTERACCIONES Y ANIMACIONES
+   Criterio de diseño de Emil Kowalski (skill emil-design-eng):
+   - solo se anima transform y opacity (fluido, lo hace la tarjeta gráfica);
+   - movimientos cortos (≤ 300 ms) con curva ease-out;
+   - los efectos de "hover" solo en dispositivos con ratón: en el celular un toque
+     los dejaba "pegados";
+   - se respeta a quien pide menos movimiento en su sistema (prefers-reduced-motion).
+   ========================================================================== */
+
+/* Al presionar, botones y enlaces del menú se hunden un poco: confirma el toque */
+.btn:active,
+.main-nav a:active {
+    transform: scale(0.97);
+}
+
+/* Efectos al pasar el ratón (solo con ratón o trackpad) */
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+        transform: translateY(-2px);
+    }
+
+    .service-card:hover {
+        transform: translateY(-4px);          /* antes 10px: demasiado para algo tan frecuente */
+        box-shadow: 0 10px 20px rgba(86, 11, 173, 0.2);
+        border-top-color: var(--rosado-oscuro);
+    }
+
+    .product-card:hover {
+        transform: scale(1.02);
+    }
+
+    .filosofia-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(86, 11, 173, 0.1);
+        border-bottom-color: var(--rosado-oscuro);
+    }
+
+    .css-logos-nosotros:hover {
+        transform: scale(1.04);               /* antes 1.08: más sutil */
+        border-color: var(--rosado-oscuro);
+    }
+}
+
+/* Aparición en cascada de las tarjetas del catálogo (una sola vez, al cargar).
+   Cada tarjeta sube 8px mientras aparece, con retrasos cortos y cada vez menores
+   (en total menos de 0,6 s). "backwards" aplica el estado inicial durante el retraso
+   y, al terminar, la tarjeta vuelve a sus estilos normales (así el hover sigue funcionando). */
+@keyframes aparecer-tarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+.catalog-grid .product-card {
+    animation: aparecer-tarjeta 300ms var(--ease-out) backwards;
+}
+
+.catalog-grid .product-card:nth-child(2)  { animation-delay: 50ms; }
+.catalog-grid .product-card:nth-child(3)  { animation-delay: 90ms; }
+.catalog-grid .product-card:nth-child(4)  { animation-delay: 125ms; }
+.catalog-grid .product-card:nth-child(5)  { animation-delay: 155ms; }
+.catalog-grid .product-card:nth-child(6)  { animation-delay: 180ms; }
+.catalog-grid .product-card:nth-child(7)  { animation-delay: 205ms; }
+.catalog-grid .product-card:nth-child(8)  { animation-delay: 225ms; }
+.catalog-grid .product-card:nth-child(9)  { animation-delay: 245ms; }
+.catalog-grid .product-card:nth-child(10) { animation-delay: 260ms; }
+.catalog-grid .product-card:nth-child(11) { animation-delay: 275ms; }
+.catalog-grid .product-card:nth-child(n+12) { animation-delay: 290ms; }
+
+/* Menos movimiento: sin desplazamientos ni escalas; se mantienen los cambios de
+   color y la cascada se convierte en un simple fundido (ayuda a entender, no marea) */
+@keyframes aparecer-tarjeta-suave {
+    from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn:active,
+    .main-nav a:active,
+    .btn-primary:hover,
+    .service-card:hover,
+    .product-card:hover,
+    .filosofia-card:hover,
+    .css-logos-nosotros:hover {
+        transform: none;
+    }
+
+    .catalog-grid .product-card {
+        animation-name: aparecer-tarjeta-suave;
+    }
 }
 
 /* ==========================================================================

@@ -1,0 +1,3 @@
+Origen: https://github.com/emilkowalski/skills (skills/emil-design-eng)
+Commit: 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c
+Descargada y revisada el 2026-11-18. Licencia MIT (ver LICENSE).
