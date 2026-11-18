@@ -33,7 +33,11 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: python-app
-          path: .
+          # antenv solo se usa aquí para correr las pruebas: no se sube, porque Azure
+          # reinstala las dependencias en cada despliegue (SCM_DO_BUILD_DURING_DEPLOYMENT=true)
+          path: |
+            .
+            !antenv/
   deploy:
     runs-on: ubuntu-latest
     needs: build
