@@ -398,6 +398,14 @@ a {
     margin-bottom: 30px;
 }
 
+/* Los dos botones lado a lado; en pantallas angostas bajan uno debajo del otro */
+.error-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
 /* ==========================================================================
    7. PIE DE PÁGINA GLOBAL (main-footer)
    ========================================================================== */

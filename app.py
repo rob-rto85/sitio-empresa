@@ -149,6 +149,13 @@ def supera_limite_envios(ip):
         envios.append(ahora)
         return False
 
+@app.errorhandler(404)
+def pagina_no_encontrada(error):
+    # Mostramos nuestra propia página 404.html (con el diseño del sitio) en lugar de
+    # la página de error genérica de Flask, manteniendo el código 404 para los buscadores.
+    # (404.html usa rutas absolutas "/assets/..." para verse bien desde cualquier dirección.)
+    return send_from_directory(BASE_DIR, '404.html'), 404
+
 @app.errorhandler(413)
 def envio_demasiado_grande(error):
     return "El envío es demasiado grande. Acorta el detalle de tu pedido e inténtalo de nuevo.", 413
