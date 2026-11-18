@@ -76,9 +76,16 @@ a {
     padding: 15px 0;
 }
 
+/* flex-shrink: 0 evita que el contenedor del logo se encoja cuando falta espacio
+   (antes el logo se aplastaba a lo ancho en pantallas medianas) */
+.logo {
+    flex-shrink: 0;
+}
+
 .logo img {
     height: 100px;  /* Tamaño adaptado para barra superior */
     width: auto;
+    object-fit: contain;  /* por seguridad: nunca deformar la imagen */
     border-radius: 5px;
 }
 
@@ -87,6 +94,7 @@ a {
     font-weight: 700;
     letter-spacing: 1px;
     color: var(--blanco);
+    white-space: nowrap;  /* "IMPRENTA SIVA" siempre en una sola línea */
 }
 
 .main-nav ul {
@@ -267,12 +275,16 @@ a {
     gap: 25px;
 }
 
+/* La tarjeta es una columna flexible: así el texto puede ocupar lo que necesite
+   y el precio y el botón quedan siempre alineados al fondo de cada tarjeta */
 .product-card {
     background: var(--blanco);
     border-radius: 8px;
     overflow: hidden;
     box-shadow: var(--sombra-tarjeta);
     transition: var(--transicion);
+    display: flex;
+    flex-direction: column;
 }
 
 .product-card:hover {
@@ -287,6 +299,9 @@ a {
 
 .product-info {
     padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .product-info h3 {
@@ -294,11 +309,12 @@ a {
     color: var(--azul-marino);
 }
 
+/* Antes tenía height: 65px + overflow: hidden, que cortaba las descripciones
+   largas (sobre todo en pantallas angostas). Ahora el párrafo crece lo necesario. */
 .product-info p {
     font-size: 0.9rem;
     margin-bottom: 15px;
-    height: 65px;
-    overflow: hidden;
+    flex-grow: 1;
 }
 
 .price-tag {
@@ -537,6 +553,33 @@ a {
 /* ==========================================================================
    8. DISEÑO ADAPTABLE (Media Queries Obligatorias)
    ========================================================================== */
+
+/* Pantallas medianas (tablets, ventanas reducidas): logo + título + menú ya no
+   caben en una sola fila, así que el menú baja a una segunda línea centrada. */
+@media (min-width: 769px) and (max-width: 1120px) {
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 25px;
+    }
+
+    .logo img {
+        height: 80px;
+    }
+
+    .brand-title h1 {
+        font-size: 3rem;
+    }
+
+    .main-nav {
+        width: 100%;
+    }
+
+    .main-nav ul {
+        justify-content: center;
+    }
+}
+
 @media (max-width: 768px) {
     /* 1. Cambiamos de columna a FILA horizontal centrada */
     .header-container {
