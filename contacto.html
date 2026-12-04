@@ -114,8 +114,12 @@
                 <div class="formulario-contacto">
                     <h3>Envíanos un Mensaje</h3>
                     
-                    <!-- CORREGIDO: la ruta ahora coincide exactamente con @app.route('/procesar-cotizacion') en app.py -->
-                    <form action="/procesar-cotizacion" method="post">
+                    <!-- El envío lo maneja assets/js/cotizacion.js: abre WhatsApp con el pedido -->
+                    <form id="form-cotizacion" action="#" method="post">
+                        <noscript>
+                            <p>Para enviar la cotización activa JavaScript, o escríbenos directamente por
+                            <a href="https://wa.me/593939050078">WhatsApp</a>.</p>
+                        </noscript>
                         <div class="form-group">
                             <label for="nombre">Nombre Completo:</label>
                             <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" maxlength="150" required>
@@ -128,7 +132,7 @@
 
                         <div class="form-group">
                             <label for="servicio">Servicio de Interés:</label>
-                            <!-- Los value deben coincidir con el diccionario SERVICIOS de app.py -->
+                            <!-- El texto de cada opción es el que llega al asesor en el mensaje de WhatsApp -->
                             <select id="servicio" name="servicio" required>
                                 <option value="" disabled selected>Selecciona un servicio…</option>
                                 <option value="sri">Documentos Autorizados SRI</option>
@@ -152,7 +156,7 @@
                             <textarea id="mensaje" name="mensaje" rows="5" maxlength="1500" placeholder="Escribe aquí las medidas, cantidad y tipo de material que necesitas..." required></textarea>
                         </div>
 
-                        <!-- Al dar clic, se ejecutan las automatizaciones del backend -->
+                        <!-- Al dar clic se abre WhatsApp con el pedido listo para enviar -->
                         <button type="submit" class="btn btn-submit">COTIZAR SOLICITUD</button>
                     </form>
                 </div>
@@ -178,5 +182,7 @@
         <p>&copy; Imprenta SIVA 2026  - Todos los derechos reservados.</p>
     </footer>
 
+    <!-- Envío del formulario de cotización a WhatsApp -->
+    <script src="assets/js/cotizacion.js"></script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+# Publica el sitio estático en GitHub Pages en cada push a main.
+# Si alguna prueba falla, no se publica.
+name: Publicar sitio en GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write      # necesario para publicar en Pages
+  id-token: write   # necesario para verificar que la publicación viene de este repositorio
+
+# Si se hacen dos push seguidos, se publica solo el último
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Pruebas automáticas
+        run: node --test tests/
+
+      # Solo se publican las páginas y los recursos públicos
+      # (no README, pruebas, configuración ni archivos de desarrollo)
+      - name: Preparar archivos públicos
+        run: |
+          mkdir _site
+          cp index.html nosotros.html productos.html contacto.html 404.html _site/
+          mkdir _site/assets
+          cp -r assets/css assets/img assets/js _site/assets/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+          echo "Archivos publicados:" && find _site -type f | sort
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
