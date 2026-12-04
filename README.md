@@ -53,7 +53,7 @@ npx serve .        # o: python -m http.server
 
 ## Pruebas Automáticas
 ```bash
-node --test tests/
+node --test "tests/*.test.js"
 ```
 Comprueban que las páginas, enlaces, imágenes y scripts existen, y que el formulario acepta y rechaza
 los datos correctos. GitHub Actions las ejecuta antes de cada publicación: **si alguna falla, no se

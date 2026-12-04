@@ -1,5 +1,5 @@
 // Pruebas del sitio estático: páginas, enlaces, imágenes y formulario.
-// Ejecutar: node --test tests/
+// Ejecutar: node --test "tests/*.test.js"
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

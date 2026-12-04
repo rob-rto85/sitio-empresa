@@ -1,5 +1,5 @@
 // Pruebas del formulario de cotización (assets/js/cotizacion.js).
-// Ejecutar: node --test tests/
+// Ejecutar: node --test "tests/*.test.js"
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { armarCotizacion, TELEFONO_ASESOR, LIMITES } = require('../assets/js/cotizacion.js');
